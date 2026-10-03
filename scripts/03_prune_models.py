@@ -93,6 +93,9 @@ def prune_all(config_path="config.yaml"):
                     os.makedirs(output_dir, exist_ok=True)
                     with open(dense_config_path) as f:
                         model_config = json.load(f)
+                    # auto_map points at remote code files (e.g. Phi-3.5's
+                    # configuration_phi3.py) that are not copied over.
+                    model_config.pop("auto_map", None)
                     with open(os.path.join(output_dir, "config.json"), "w") as f:
                         json.dump(model_config, f, indent=2)
 
